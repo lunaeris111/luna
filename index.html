@@ -1,0 +1,211 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man Birthday Surprise</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+        background:linear-gradient(135deg,#b30000,#001a4d);
+        color:white;
+        text-align:center;
+    }
+
+    .container{
+        z-index:2;
+    }
+
+    h2{
+        font-size:40px;
+        margin-bottom:30px;
+        text-shadow:0 0 15px red;
+    }
+
+    button{
+        padding:15px 35px;
+        margin:15px;
+        font-size:20px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        transition:0.3s;
+        font-weight:bold;
+    }
+
+    #yesBtn{
+        background:#ff0000;
+        color:white;
+        box-shadow:0 0 20px red;
+    }
+
+    #yesBtn:hover{
+        transform:scale(1.1);
+        background:#ff3333;
+    }
+
+    #noBtn{
+        background:black;
+        color:white;
+        box-shadow:0 0 15px white;
+    }
+
+    #noBtn:hover{
+        transform:scale(1.1);
+    }
+
+    .birthday{
+        animation:fadeIn 1s ease-in-out;
+    }
+
+    .birthday h1{
+        font-size:70px;
+        color:#ff1a1a;
+        text-shadow:
+            0 0 10px white,
+            0 0 20px red,
+            0 0 40px red;
+        animation:glow 1s infinite alternate;
+    }
+
+    .birthday h3{
+        margin-top:20px;
+        font-size:30px;
+        color:white;
+    }
+
+    .spider{
+        font-size:120px;
+        animation:swing 2s infinite ease-in-out;
+    }
+
+    @keyframes swing{
+        0%{ transform:rotate(10deg);}
+        50%{ transform:rotate(-10deg);}
+        100%{ transform:rotate(10deg);}
+    }
+
+    @keyframes glow{
+        from{
+            text-shadow:
+                0 0 10px white,
+                0 0 20px red;
+        }
+
+        to{
+            text-shadow:
+                0 0 20px white,
+                0 0 40px red,
+                0 0 60px red;
+        }
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:scale(0.8);
+        }
+
+        to{
+            opacity:1;
+            transform:scale(1);
+        }
+    }
+
+    /* Spider web background */
+    .web{
+        position:absolute;
+        width:300px;
+        opacity:0.15;
+    }
+
+    .top-left{
+        top:0;
+        left:0;
+    }
+
+    .top-right{
+        top:0;
+        right:0;
+        transform:scaleX(-1);
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Spider Web SVG -->
+<svg class="web top-left" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="80" stroke="white" fill="none"/>
+    <circle cx="100" cy="100" r="60" stroke="white" fill="none"/>
+    <circle cx="100" cy="100" r="40" stroke="white" fill="none"/>
+    <line x1="100" y1="0" x2="100" y2="200" stroke="white"/>
+    <line x1="0" y1="100" x2="200" y2="100" stroke="white"/>
+    <line x1="30" y1="30" x2="170" y2="170" stroke="white"/>
+    <line x1="170" y1="30" x2="30" y2="170" stroke="white"/>
+</svg>
+
+<svg class="web top-right" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="80" stroke="white" fill="none"/>
+    <circle cx="100" cy="100" r="60" stroke="white" fill="none"/>
+    <circle cx="100" cy="100" r="40" stroke="white" fill="none"/>
+    <line x1="100" y1="0" x2="100" y2="200" stroke="white"/>
+    <line x1="0" y1="100" x2="200" y2="100" stroke="white"/>
+    <line x1="30" y1="30" x2="170" y2="170" stroke="white"/>
+    <line x1="170" y1="30" x2="30" y2="170" stroke="white"/>
+</svg>
+
+<div class="container" id="mainContent">
+    <h2>Do you wish to open this?</h2>
+
+    <button id="yesBtn" onclick="showBirthday()">YES</button>
+    <button id="noBtn" onclick="showNoMessage()">NO</button>
+</div>
+
+<script>
+
+function showNoMessage(){
+    alert("HOW DARE YOU 😡");
+}
+
+function showBirthday(){
+    document.body.innerHTML = `
+    
+    <div class="container birthday">
+        <div class="spider">🕷️</div>
+
+        <h1>HAPPY BIRTHDAY SPIDERMAN</h1>
+
+        <h3>
+            🕸️ Friendly Neighborhood Hero 🕸️
+        </h3>
+
+        <br>
+
+        <h2>
+            🎉 Have an Amazing Day 🎉
+        </h2>
+    </div>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
+```
